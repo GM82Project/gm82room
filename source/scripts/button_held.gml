@@ -9,7 +9,7 @@ with (Controller) switch (argument0) {
     case "palscrolup"        : {palettescrollgo+=20}break
 
     case "ilistscrolup":  {with (Instancepanel) scroll=max(0,scroll-3)}break
-    case "ilistscroldown":{with (Instancepanel) scroll=min(scroll+3,length-showlength)}break
+    case "ilistscroldown":{with (Instancepanel) scroll=min(scroll+3,max(0,length+1-showlength))}break
 
     //tiles
     case "tile palscroldown" : {tpalscrollgo-=20}break

@@ -5,7 +5,7 @@ if (mode==0 && objects_length) {
         if (instance_position(mouse_wx,mouse_wy,id)) {
             yes=1 with (TextField) if (active) {yes=0}
             if (yes) {
-                if (mouse_wheel_down()) {scroll=min(scroll+3,length-showlength)}
+                if (mouse_wheel_down()) {scroll=min(scroll+3,max(0,length+1-showlength))}
                 if (mouse_wheel_up()) {scroll=max(0,scroll-3)}
             }
 

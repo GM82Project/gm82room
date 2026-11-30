@@ -29,8 +29,8 @@ ds_priority_clear(click_priority)
 with (instance) ds_priority_add(click_priority,id,-depth+order/orderlast)
 
 length=ds_priority_size(click_priority)
-showlength=min(length,floor((h-148-8)/20))
-scroll=min(scroll,max(0,length-showlength))
+showlength=min(length+1,floor((h-148-8)/20))
+scroll=min(scroll,max(0,length+1-showlength))
 
 i=0 repeat (length) {
     o=ds_priority_delete_min(click_priority)

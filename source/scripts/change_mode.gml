@@ -73,4 +73,4 @@ rebuild_autotiler_tree()
 
 instance_activate_object(fieldtarget_keepactive)
 
-if (mode==0 and oldmode!=0) if (Instancepanel.open) {Instancepanel.updatew=1 Instancepanel.update_scheduled=true update_instancepanel()}
+if (mode==0) if (Instancepanel.open) {Instancepanel.updatew=1 update_instancepanel()}

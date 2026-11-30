@@ -13,7 +13,7 @@ if (open) {
     begin_trim(x+8-2,y+56+8-2,w-8-8+4,h-148-8-8+4)
 
     dx=2 dy=2
-    i=scroll repeat (showlength) {
+    i=scroll repeat (showlength) if (i<length) {
         if (inst[i].sel) draw_rect(dx-2,dy-2,w,20,$ff8000)
         if (i) if (inst[i-1].depth!=inst[i].depth) draw_line(dx,dy-2,dx+w,dy-2)
 
@@ -24,6 +24,12 @@ if (open) {
         draw_text(dx+20,dy+8,name[i])
         dy+=20
     i+=1}
+    num=instance_number(instance)
+    if (num<instancecount) {
+        draw_line(dx,dy-2,dx+w,dy-2)
+        draw_sprite(sprMenuButtons,7,dx+8,dy+8)
+        draw_text(dx+20,dy+8,"("+string(instancecount-num)+" instances hidden)")
+    }
 
     end_trim()
 
