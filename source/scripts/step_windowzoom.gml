@@ -36,9 +36,9 @@ if (resizecount<10) {
     } else resizecount=0
 }
 
-if (window_has_focus() or mouse_in_window() or global.livesock!=noone) and (!window_is_minimized()) {
+if (mouse_in_window() or global.livesock!=noone) and (!window_is_minimized()) {
     window_focused=true
-    room_speed=maxfps
+    if (window_has_focus()) room_speed=maxfps else room_speed=30
     powersave=false
     selcol=merge_color($ff0000,$ffffff,dsin((0.5+0.5*sin(current_time/200))*90))
 } else if (window_focused) {
