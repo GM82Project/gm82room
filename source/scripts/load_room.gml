@@ -274,7 +274,11 @@ if (layersize) {
     
     //select topmost background with tiles
     i=0 repeat (backgrounds_length) {
-        if (bghastiles[i]) {tilebgpal=i break}
+        if (bghastiles[i]) {
+            tilebgpal=i
+            tilebgname=ds_list_find_value(backgrounds,tilebgpal)
+            break
+        }
     i+=1}                     
 } else add_tile_layer()
 
