@@ -36,7 +36,7 @@ if (resizecount<10) {
     } else resizecount=0
 }
 
-if (window_has_focus() or mouse_in_window() or global.livesock!=noone) {
+if (window_has_focus() or mouse_in_window() or global.livesock!=noone) and (!window_is_minimized()) {
     window_focused=true
     room_speed=maxfps
     powersave=false
